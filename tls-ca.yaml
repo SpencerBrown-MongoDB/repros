@@ -1,0 +1,106 @@
+# Directories where files will be written.
+directories:
+  # files with only certificates are placed here
+  public: tls
+  # files with keys are placed here
+  private: tls/private
+
+# Extensions for created files.
+extensions:
+  # extension added to files with only keys
+  key: key
+  # extension used for files with certificates (perhaps also with keys)
+  certificate: pem
+
+# Defaults for subject name components.
+# Any certificate that does not specify some of these components receives this default value.
+subject:
+  O: MongoDB
+  CN: Repro
+
+# Create keyfiles; keyfiles are files with 32 random bytes stored in base64 format (44 bytes total)
+keyfiles:
+  keyfile: 
+
+# Create certificates and keys
+certificates:
+  root-ca-1:
+    type: rootCA
+    subject:
+      OU: Root-CA-1
+  signing-ca-1:
+    type: intermediateCA
+    issuer: root-ca-1
+    subject:
+      OU: Signing-CA-1
+  server-1:
+    type: server
+    issuer: signing-ca-1
+    subject:
+      CN: "*.mydomain.com"
+    hosts:
+      - mongodb-local.computer
+  root-ca-2:
+    type: rootCA
+    subject:
+      OU: Root-CA-2
+  signing-ca-2:
+    type: intermediateCA
+    issuer: root-ca-2
+    subject:
+      OU: Signing-CA-2
+  server-2:
+    type: server
+    issuer: signing-ca-2
+    subject:
+      O: Admin
+      OU: Users
+    hosts:
+      - mongodb-local.computer
+  client:
+    type: client
+    issuer: signing-ca-2
+    subject:
+      CN: Client
+      OU: Public-Client
+  bad-client:
+    type: client
+    issuer: signing-ca-1
+    subject:
+      CN: Bad-Client
+      OU: Public-Client
+  bad-server:
+    type: server
+    issuer: signing-ca-1
+    subject:
+      CN: Bad-Server
+      OU: Public-Client
+
+# Create combined files
+combos:
+  server-key-cert-1:
+    - server-1.key
+    - server-1.pem
+  client-key-cert:
+    - client.key
+    - client.pem
+  bad-client-key-cert:
+    - bad-client.key  
+    - bad-client.pem
+  bad-server-key-cert:
+    - bad-server.key    
+    - bad-server.pem
+  ca-chain-1:
+    - signing-ca-1.pem
+    - root-ca-1.pem
+  server-key-cert-2:
+    - server-2.key
+    - server-2.pem
+  ca-chain-2:
+    - signing-ca-2.pem
+    - root-ca-2.pem
+  ca-chain-both:
+    - signing-ca-1.pem
+    - root-ca-1.pem 
+    - signing-ca-2.pem
+    - root-ca-2.pem

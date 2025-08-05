@@ -3,8 +3,6 @@ processManagement:
 
 storage:
   dbPath: data/--NODE--
-  journal:
-    enabled: true
   engine: wiredTiger
   wiredTiger:
     engineConfig:
@@ -17,13 +15,17 @@ systemLog:
 
 net:
   port: --PORT--
-  bindIp: 0.0.0.0
+  bindIp: mongodb-local.computer
   unixDomainSocket:
     enabled: false
   tls:
     mode: preferTLS
-    certificateKeyFile: tls/private/server-key-cert.pem
-    CAFile: tls/ca-chain.pem
+    certificateKeyFile: tls/private/server-key-cert-1.pem
+    CAFile: tls/ca-chain-both.pem
+    clusterAuthX509: 
+      attributes: "CN=*.mydomain.com"
+    #clusterFile: tls/private/server-key-cert-2.pem
+    #clusterCAFile: tls/ca-chain-2.pem
     allowConnectionsWithoutCertificates: true
 
 security:

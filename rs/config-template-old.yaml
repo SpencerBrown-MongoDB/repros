@@ -1,0 +1,36 @@
+processManagement:
+  fork: true
+
+storage:
+  dbPath: data/--NODE--
+  engine: wiredTiger
+  wiredTiger:
+    engineConfig:
+      cacheSizeGB: 0.5
+
+systemLog:
+  destination: file
+  path: data/--NODE--.log
+  verbosity: 1
+
+net:
+  port: --PORT--
+  bindIp: mongodb-local.computer
+  unixDomainSocket:
+    enabled: false
+  tls:
+    mode: preferTLS
+    certificateKeyFile: tls/private/server-key-cert.pem
+    CAFile: tls/ca-chain.pem
+    allowConnectionsWithoutCertificates: true
+
+security:
+  authorization: enabled
+#  keyFile: tls/private/keyfile.key
+  clusterAuthMode: x509
+
+setParameter:
+  authenticationMechanisms: SCRAM-SHA-1,SCRAM-SHA-256,MONGODB-X509
+
+replication:
+  replSetName: --CONFIG--

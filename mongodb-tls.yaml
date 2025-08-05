@@ -14,9 +14,9 @@ extensions:
 
 # Defaults for subject name components.
 # Any certificate that does not specify some of these components receives this default value.
-subject:
-  O: MongoDB
-  CN: Repro
+#subject:
+#  O: MongoDB
+#  CN: Repro
 
 # Create keyfiles; keyfiles are files with 32 random bytes stored in base64 format (44 bytes total)
 keyfiles:
@@ -37,14 +37,14 @@ certificates:
     type: server
     issuer: signing-ca
     subject:
-      OU: Server
+      CN: Server
     hosts:
       - mongodb-local.computer
   client:
     type: client
     issuer: signing-ca
     subject:
-      OU: Client
+      CN: Client
 
 # Create combined files
 combos:
